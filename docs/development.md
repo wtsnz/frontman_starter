@@ -26,6 +26,7 @@ page can hydrate without a dependency-discovery reload.
 | `mix docs.list` | List these guides |
 | `./scripts/check` | Run the full verification gate, including a temporary supervised server |
 | `mix precommit` | Run the same full gate through Mix |
+| `python3 scripts/docker-smoke.py` | Start a built `frontman-starter` image and check it serves SSR pages |
 
 Generated `frontend/src/ash_rpc.ts`, `ash_types.ts`, resource snapshots and migrations are committed.
 Change Ash resources, regenerate, and review the output. Do not manually edit generated clients.

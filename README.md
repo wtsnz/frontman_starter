@@ -19,7 +19,7 @@ git clone https://github.com/wtsnz/frontman_starter.git
 cd frontman_starter
 ```
 
-Requires Elixir 1.20, OTP 29, Node 22, a C compiler, and POSIX `ps`/`kill`.
+Requires Elixir 1.20, OTP 29, Node 26, a C compiler, and POSIX `ps`/`kill`.
 The tested versions are pinned in `.mise.toml`, `mix.lock`, and `frontend/package-lock.json`.
 With mise, run `mise install` and activate it in your shell, or prefix commands with `mise exec --`.
 
@@ -81,7 +81,7 @@ Production doesn't seed or display the demo credentials by default. Only set `SE
 on a disposable demo deployment. Keep public credentials out of a real application.
 
 [Architecture](docs/architecture.md) explains the request paths. [Deployment](docs/deployment.md)
-covers a single-container release. Frontman is pinned to a Git commit; it doesn't need a Hex release.
+covers a single-container release. Frontman is pinned to a release tag; it doesn't need a Hex release.
 
 ## License
 

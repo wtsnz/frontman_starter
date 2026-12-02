@@ -11,14 +11,15 @@ jobs:
       - uses: actions/checkout@v7
       - uses: erlef/setup-beam@v1
         with:
-          otp-version: '29.0'
-          elixir-version: '1.20.3'
+          otp-version: '29.1'
+          elixir-version: '1.20.5'
       - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
       - run: mix deps.get
       - run: npm --prefix frontend ci
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
       - run: ./scripts/check
       - run: docker build -t frontman-starter .
+      - run: python3 scripts/docker-smoke.py frontman-starter

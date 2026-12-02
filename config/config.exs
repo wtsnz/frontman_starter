@@ -51,7 +51,7 @@ config :frontman_starter, :frontend,
 
 # `mix assets.deploy` downloads this Node, builds the frontend with it, and bundles both in the
 # release. Keep it in step with .mise.toml.
-config :frontman, :package, node_version: "22.22.3"
+config :frontman, :package, node_version: "26.14.0"
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

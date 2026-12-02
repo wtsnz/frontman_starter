@@ -18,6 +18,12 @@ links. Only Phoenix's port 4000 is public; worker ports are private loopback lis
 
 Change Node by updating `node_version` in `config/config.exs` and `.mise.toml` together.
 
+Check a built image with `python3 scripts/docker-smoke.py frontman-starter`. It migrates a
+throwaway volume, starts the server, waits for `/health/ready` and checks that `/login` and
+`/about` render on the server and their assets load. CI runs it after `docker build`, because an
+image can build while its Node workers fail to start, for example when a Node upgrade needs a
+system library the runtime image lacks.
+
 Provide `DATABASE_PATH`, `SECRET_KEY_BASE`, `AUTH_TOKEN_SECRET`, `PUBLIC_ORIGIN` and `PHX_HOST`.
 Generate two separate secrets with `mix phx.gen.secret`. Set `DATABASE_PATH=/data/app.db` and
 mount a persistent volume. The image creates `/data` owned by its unprivileged runtime user.
@@ -59,10 +65,11 @@ MIX_ENV=prod mix release
 ```
 
 The release starts its workers with `priv/node/bin/node`. Set `NODE_BINARY` to an absolute path
-to use another Node. The host needs `ps`, `kill`, glibc and `libstdc++`.
+to use another Node. The host needs `ps`, `kill`, glibc, `libstdc++` and `libatomic`, which Node 26 links.
 
-The starter pins Frontman to a public Git commit. Update that ref deliberately, fetch dependencies,
-and run the gate before adopting a new runtime revision.
+The starter pins Frontman to a release tag. To upgrade, read the
+[release notes](https://github.com/wtsnz/frontman/releases), bump `tag:` in `mix.exs`, run
+`mix deps.update frontman`, and run the gate.
 
 ## Drain a release
 
