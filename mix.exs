@@ -46,7 +46,7 @@ defmodule FrontmanStarter.MixProject do
       {:ash_sqlite, "~> 0.3.1"},
       {:simple_sat, "~> 0.1"},
       {:ash_typescript, "~> 0.19.3"},
-      {:frontman, github: "wtsnz/frontman", ref: "c2423bc7350c3eed6eebb98ba03798e6252f51d0"},
+      {:frontman, github: "wtsnz/frontman", tag: "v0.1.0"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.15"},
       {:telemetry_metrics, "~> 1.0"},

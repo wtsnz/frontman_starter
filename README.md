@@ -81,7 +81,7 @@ Production doesn't seed or display the demo credentials by default. Only set `SE
 on a disposable demo deployment. Keep public credentials out of a real application.
 
 [Architecture](docs/architecture.md) explains the request paths. [Deployment](docs/deployment.md)
-covers a single-container release. Frontman is pinned to a Git commit; it doesn't need a Hex release.
+covers a single-container release. Frontman is pinned to a release tag; it doesn't need a Hex release.
 
 ## License
 
