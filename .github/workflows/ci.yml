@@ -22,3 +22,4 @@ jobs:
         working-directory: frontend
       - run: ./scripts/check
       - run: docker build -t frontman-starter .
+      - run: python3 scripts/docker-smoke.py frontman-starter
