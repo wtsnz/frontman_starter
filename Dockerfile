@@ -1,4 +1,4 @@
-FROM hexpm/elixir:1.20.1-erlang-29.0.2-debian-bookworm-20260610-slim AS build
+FROM hexpm/elixir:1.20.5-erlang-29.1.3-debian-bookworm-20261123-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential ca-certificates git && apt-get clean
 ENV MIX_ENV=prod FRONTMAN_CACHE_DIR=/cache/frontman
 WORKDIR /build
@@ -16,7 +16,7 @@ COPY priv priv
 COPY config/runtime.exs config/runtime.exs
 RUN mix compile --warnings-as-errors && mix release
 
-FROM debian:bookworm-20260610-slim AS app
+FROM debian:bookworm-20261123-slim AS app
 RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 openssl libncurses6 libsctp1 ca-certificates procps && apt-get clean
 RUN useradd --uid 1000 --user-group --home-dir /app app
 WORKDIR /app

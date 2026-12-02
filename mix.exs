@@ -39,21 +39,21 @@ defmodule FrontmanStarter.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:phoenix, "~> 1.8.7"},
-      {:ash, "~> 3.27"},
+      {:phoenix, "~> 1.8.17"},
+      {:ash, "~> 3.38"},
       {:ash_authentication, "~> 4.15"},
-      {:bcrypt_elixir, "~> 3.0"},
-      {:ash_sqlite, "~> 0.2.19"},
+      {:bcrypt_elixir, "~> 3.3"},
+      {:ash_sqlite, "~> 0.3.1"},
       {:simple_sat, "~> 0.1"},
-      {:ash_typescript, "~> 0.18.3"},
-      {:frontman, github: "wtsnz/frontman", ref: "cf10c2e571c31225cf02d6787d4f910ffc0ae903"},
+      {:ash_typescript, "~> 0.19.3"},
+      {:frontman, github: "wtsnz/frontman", ref: "c2423bc7350c3eed6eebb98ba03798e6252f51d0"},
       {:phoenix_ecto, "~> 4.5"},
-      {:ecto_sql, "~> 3.13"},
+      {:ecto_sql, "~> 3.15"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
       {:jason, "~> 1.2"},
-      {:dns_cluster, "~> 0.2.0"},
-      {:bandit, "~> 1.5"}
+      {:dns_cluster, "~> 0.3.1"},
+      {:bandit, "~> 1.15"}
     ]
   end
 
