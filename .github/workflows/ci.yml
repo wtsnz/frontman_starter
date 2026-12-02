@@ -15,7 +15,7 @@ jobs:
           elixir-version: '1.20.5'
       - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
       - run: mix deps.get
       - run: npm --prefix frontend ci
       - run: npx playwright install --with-deps chromium

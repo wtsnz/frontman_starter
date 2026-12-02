@@ -17,7 +17,7 @@ COPY config/runtime.exs config/runtime.exs
 RUN mix compile --warnings-as-errors && mix release
 
 FROM debian:bookworm-20261123-slim AS app
-RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 openssl libncurses6 libsctp1 ca-certificates procps && apt-get clean
+RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 libatomic1 openssl libncurses6 libsctp1 ca-certificates procps && apt-get clean
 RUN useradd --uid 1000 --user-group --home-dir /app app
 WORKDIR /app
 RUN mkdir -p /data && chown app:app /data

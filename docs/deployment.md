@@ -59,7 +59,7 @@ MIX_ENV=prod mix release
 ```
 
 The release starts its workers with `priv/node/bin/node`. Set `NODE_BINARY` to an absolute path
-to use another Node. The host needs `ps`, `kill`, glibc and `libstdc++`.
+to use another Node. The host needs `ps`, `kill`, glibc, `libstdc++` and `libatomic`, which Node 26 links.
 
 The starter pins Frontman to a public Git commit. Update that ref deliberately, fetch dependencies,
 and run the gate before adopting a new runtime revision.
